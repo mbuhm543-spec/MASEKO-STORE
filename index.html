@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VATERA STORE</title>
+
+<style>
+
+/* ==============================
+   GLOBAL
+============================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#050b16;
+    color:white;
+}
+
+a{
+    text-decoration:none;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* ==============================
+   NAVBAR
+============================== */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:999;
+    background:rgba(5,11,22,.90);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #12345c;
+}
+
+.navbar{
+    max-width:1200px;
+    height:70px;
+    margin:auto;
+    padding:0 20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#168cff;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:#dbeaff;
+    font-size:14px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#168cff;
+}
+
+.menu{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:25px;
+}
+
+
+/* ==============================
+   HERO
+============================== */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:100px 20px;
+
+    background:
+    radial-gradient(circle at center,#0b3c70 0%,#061426 35%,#050b16 70%);
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero-small{
+    color:#168cff;
+    letter-spacing:5px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.hero h1{
+    font-size:70px;
+    margin:15px 0;
+    font-weight:900;
+}
+
+.hero h1 span{
+    color:#168cff;
+}
+
+.hero p{
+    color:#a9c1dc;
+    line-height:1.8;
+    font-size:16px;
+}
+
+.hero-buttons{
+    margin-top:35px;
+
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.btn{
+    padding:14px 27px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-blue{
+    background:#168cff;
+    color:white;
+    box-shadow:0 0 20px rgba(22,140,255,.25);
+}
+
+.btn-blue:hover{
+    background:#0075df;
+    transform:translateY(-3px);
+}
+
+.btn-outline{
+    border:1px solid #168cff;
+    color:white;
+}
+
+.btn-outline:hover{
+    background:#168cff;
+}
+
+
+/* ==============================
+   SECTION
+============================== */
+
+section{
+    scroll-margin-top:80px;
+}
+
+.section{
+    max-width:1200px;
+    margin:auto;
+    padding:100px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title small{
+    color:#168cff;
+    letter-spacing:3px;
+    font-weight:bold;
+}
+
+.section-title h2{
+    font-size:40px;
+    margin:10px 0;
+}
+
+.section-title p{
+    color:#8099b5;
+}
+
+
+/* ==============================
+   SEARCH
+============================== */
+
+.search-box{
+    max-width:600px;
+    margin:0 auto 35px;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px 18px;
+
+    border-radius:10px;
+    border:1px solid #164c7e;
+
+    background:#081525;
+    color:white;
+
+    outline:none;
+}
+
+.search-box input:focus{
+    border-color:#168cff;
+    box-shadow:0 0 15px rgba(22,140,255,.15);
+}
+
+
+/* ==============================
+   PRODUCTS
+============================== */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.product{
+    background:linear-gradient(145deg,#0b192b,#07111f);
+
+    border:1px solid #14375d;
+
+    padding:30px;
+    border-radius:15px;
+
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-8px);
+    border-color:#168cff;
+
+    box-shadow:
+    0 10px 40px rgba(0,100,255,.12);
+}
+
+.product-icon{
+    width:65px;
+    height:65px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:15px;
+
+    background:#092b4e;
+
+    font-size:32px;
+
+    margin-bottom:20px;
+}
+
+.product h3{
+    font-size:20px;
+}
+
+.product p{
+    color:#839bb6;
+    line-height:1.6;
+    margin:13px 0;
+    min-height:52px;
+}
+
+.price{
+    color:#168cff;
+    font-size:21px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.product button{
+    width:100%;
+    padding:12px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#168cff;
+    color:white;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.product button:hover{
+    background:#0075df;
+}
+
+
+/* ==============================
+   ORDER
+============================== */
+
+.order-box{
+    max-width:750px;
+    margin:auto;
+
+    padding:35px;
+
+    background:#081525;
+
+    border:1px solid #14375d;
+
+    border-radius:15px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#cce4ff;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    width:100%;
+
+    padding:13px;
+
+    border-radius:8px;
+
+    border:1px solid #19466f;
+
+    background:#050d19;
+
+    color:white;
+
+    outline:none;
+}
+
+.form-group textarea{
+    height:120px;
+    resize:vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:#168cff;
+}
+
+.order-submit{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#168cff;
+    color:white;
+
+    font-weight:bold;
+
+    font-size:15px;
+}
+
+
+/* ==============================
+   CONTACT
+============================== */
+
+.contact-grid{
+    max-width:850px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.contact-card{
+    text-align:center;
+
+    padding:35px;
+
+    background:#081525;
+
+    border:1px solid #14375d;
+
+    border-radius:15px;
+}
+
+.contact-icon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.contact-card h3{
+    margin-bottom:10px;
+}
+
+.contact-card p{
+    color:#839bb6;
+    margin-bottom:20px;
+}
+
+.contact-card a{
+    display:inline-block;
+
+    padding:11px 22px;
+
+    border-radius:8px;
+
+    background:#168cff;
+    color:white;
+}
+
+
+/* ==============================
+   LOGIN
+============================== */
+
+.login-box{
+    max-width:450px;
+    margin:auto;
+
+    padding:40px;
+
+    background:#081525;
+
+    border:1px solid #14375d;
+
+    border-radius:15px;
+
+    text-align:center;
+}
+
+.login-icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.login-box p{
+    color:#8199b5;
+    margin:10px 0 25px;
+}
+
+.login-box input{
+    width:100%;
+
+    padding:13px;
+    margin-bottom:15px;
+
+    background:#050d19;
+    border:1px solid #19466f;
+
+    border-radius:8px;
+
+    color:white;
+
+    outline:none;
+}
+
+.login-box button{
+    width:100%;
+
+    padding:13px;
+
+    background:#168cff;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-weight:bold;
+}
+
+#loginMessage{
+    margin-top:15px;
+}
+
+
+/* ==============================
+   ADMIN DASHBOARD
+============================== */
+
+#dashboard{
+    display:none;
+}
+
+.admin-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.admin-card{
+    padding:30px;
+
+    text-align:center;
+
+    background:#081525;
+
+    border:1px solid #14375d;
+
+    border-radius:12px;
+}
+
+.admin-card span{
+    font-size:35px;
+}
+
+.admin-card h3{
+    color:#168cff;
+    font-size:30px;
+    margin:10px;
+}
+
+.admin-card p{
+    color:#8099b5;
+}
+
+.logout{
+    display:block;
+
+    margin:30px auto 0;
+
+    padding:12px 25px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#d93636;
+    color:white;
+
+    font-weight:bold;
+}
+
+
+/* ==============================
+   CART
+============================== */
+
+.cart{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:998;
+
+    background:#168cff;
+
+    color:white;
+
+    padding:15px 20px;
+
+    border-radius:50px;
+
+    box-shadow:0 5px 30px rgba(0,100,255,.3);
+
+    font-weight:bold;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer{
+    padding:50px 20px;
+
+    text-align:center;
+
+    border-top:1px solid #12345c;
+
+    background:#030811;
+
+    color:#7892ad;
+}
+
+.footer-logo{
+    color:white;
+    font-weight:bold;
+    font-size:21px;
+    margin-bottom:12px;
+}
+
+.footer-logo span{
+    color:#168cff;
+}
+
+.footer-small{
+    font-size:12px;
+    margin-top:8px;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media(max-width:768px){
+
+    .nav-links{
+        display:none;
+
+        position:absolute;
+
+        top:70px;
+        left:0;
+
+        width:100%;
+
+        padding:20px;
+
+        background:#081525;
+
+        flex-direction:column;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .admin-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ==============================
+     NAVBAR
+============================== -->
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+    <span>MAS</span>EKO STORE
+</div>
+
+<div class="nav-links" id="navLinks">
+
+<a href="#home">Home</a>
+<a href="#produk">Produk</a>
+<a href="#order">Order</a>
+<a href="#contact">Contact Admin</a>
+<a href="#login">Admin Panel</a>
+
+</div>
+
+<button class="menu" onclick="toggleMenu()">☰</button>
+
+</nav>
+
+</header>
+
+
+<!-- ==============================
+     HOME
+============================== -->
+
+<section id="home" class="hero">
+
+<div class="hero-content">
+
+<div class="hero-small">
+    WELCOME TO
+</div>
+
+<h1>
+    MASEKO <span>STORE</span>
+</h1>
+
+<p>
+    Tempat terbaik untuk mendapatkan berbagai kebutuhan
+    digital, Developer Discord, Setup Discord, Create Character Story
+    dengan pelayanan terbaik.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#produk" class="btn btn-blue">
+    Lihat Produk
+</a>
+
+<a href="#contact" class="btn btn-outline">
+    Contact Admin
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ==============================
+     PRODUK
+============================== -->
+
+<section id="produk" class="section">
+
+<div class="section-title">
+
+<small>OUR PRODUCTS</small>
+
+<h2>Produk Store</h2>
+
+<p>
+    Temukan produk yang kamu butuhkan.
+</p>
+
+</div>
+
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="🔎 Cari produk..."
+onkeyup="searchProduct()"
+>
+
+</div>
+
+
+<div class="products" id="productList">
+
+
+<div class="product">
+
+<div class="product-icon">
+🎮
+</div>
+
+<h3>Developer Discord</h3>
+
+<p>
+Membantu membuat server discord, maupun seting discord
+</p>
+
+<div class="price">
+Rp 30.000
+</div>
+
+<button onclick="addCart('Developer Discord')">
+Tambah ke Keranjang
+</button>
+
+</div>
+
+
+
+<div class="product">
+
+<div class="product-icon">
+🖥️
+</div>
+
+<h3>Website Server</h3>
+
+<p>
+Website modern untuk server GTA Roleplay
+dan komunitas.
+</p>
+
+<div class="price">
+Rp 50.000
+</div>
+
+<button onclick="addCart('Website Server')">
+Tambah ke Keranjang
+</button>
+
+</div>
+
+
+
+<div class="product">
+
+<div class="product-icon">
+🎨
+</div>
+
+<h3>Logo Server</h3>
+
+<p>
+Logo custom profesional untuk server
+dan komunitas.
+</p>
+
+<div class="price">
+Rp 25.000
+</div>
+
+<button onclick="addCart('Logo Server')">
+Tambah ke Keranjang
+</button>
+
+</div>
+
+
+
+<div class="product">
+
+<div class="product-icon">
+🤖
+</div>
+
+<h3>Discord Bot</h3>
+
+<p>
+Bot Discord custom untuk mengelola
+server komunitas.
+</p>
+
+<div class="price">
+Rp 35.000
+</div>
+
+<button onclick="addCart('Discord Bot')">
+Tambah ke Keranjang
+</button>
+
+</div>
+
+
+
+<div class="product">
+
+<div class="product-icon">
+📜
+</div>
+
+<h3>Script SAMP</h3>
+
+<p>
+Script dan sistem custom untuk server
+GTA SAMP.
+</p>
+
+<div class="price">
+Rp 75.000
+</div>
+
+<button onclick="addCart('Script SAMP')">
+Tambah ke Keranjang
+</button>
+
+</div>
+
+
+
+<div class="product">
+
+<div class="product-icon">
+💎
+</div>
+
+<h3>Premium Package</h3>
+
+<p>
+Paket lengkap untuk kebutuhan server
+dan komunitas.
+</p>
+
+<div class="price">
+Rp 100.000
+</div>
+
+<button onclick="addCart('Premium Package')">
+Tambah ke Keranjang
+</button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ==============================
+     ORDER
+============================== -->
+
+<section id="order" class="section">
+
+<div class="section-title">
+
+<small>ORDER NOW</small>
+
+<h2>Form Order</h2>
+
+<p>
+Isi data berikut untuk melakukan pemesanan.
+</p>
+
+</div>
+
+
+<div class="order-box">
+
+<form onsubmit="sendOrder(event)">
+
+<div class="form-group">
+
+<label>Nama</label>
+
+<input
+type="text"
+id="nama"
+placeholder="Nama kamu"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Produk</label>
+
+<select id="produkOrder" required>
+
+<option value="">
+-- Pilih Produk --
+</option>
+
+<option>Modpack SAMP</option>
+<option>Website Server</option>
+<option>Logo Server</option>
+<option>Discord Bot</option>
+<option>Script SAMP</option>
+<option>Premium Package</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Jumlah</label>
+
+<input
+type="number"
+id="jumlah"
+value="1"
+min="1"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Catatan</label>
+
+<textarea
+id="catatan"
+placeholder="Tuliskan kebutuhan atau catatan..."
+></textarea>
+
+</div>
+
+
+<button class="order-submit">
+
+🛒 Kirim Order ke Admin
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+
+
+<!-- ==============================
+     CONTACT
+============================== -->
+
+<section id="contact" class="section">
+
+<div class="section-title">
+
+<small>CONTACT US</small>
+
+<h2>Contact Admin</h2>
+
+<p>
+Butuh bantuan? Hubungi admin kami.
+</p>
+
+</div>
+
+
+<div class="contact-grid">
+
+
+<div class="contact-card">
+
+<div class="contact-icon">
+💬
+</div>
+
+<h3>WhatsApp</h3>
+
+<p>
+Hubungi admin melalui WhatsApp.
+</p>
+
+<a
+href="https://wa.me/6285742530316"
+target="_blank"
+>
+Chat WhatsApp
+</a>
+
+</div>
+
+
+
+<div class="contact-card">
+
+<div class="contact-icon">
+🎧
+</div>
+
+<h3>Discord</h3>
+
+<p>
+Bergabung dengan Discord Store kami.
+</p>
+
+<a
+href="https://discord.gg/"
+target="_blank"
+>
+Join Discord
+</a>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ==============================
+     LOGIN ADMIN
+============================== -->
+
+<section id="login" class="section">
+
+<div class="section-title">
+
+<small>ADMINISTRATOR</small>
+
+<h2>Admin Panel</h2>
+
+<p>
+Login untuk mengakses dashboard.
+</p>
+
+</div>
+
+
+<div class="login-box">
+
+<div class="login-icon">
+🔐
+</div>
+
+<h2>Admin Login</h2>
+
+<p>
+Masukkan username dan password.
+</p>
+
+
+<form onsubmit="adminLogin(event)">
+
+<input
+type="text"
+id="username"
+placeholder="Username"
+required
+>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+required
+>
+
+<button>
+Login Admin
+</button>
+
+</form>
+
+
+<div id="loginMessage"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- ==============================
+     DASHBOARD ADMIN
+============================== -->
+
+<section id="dashboard" class="section">
+
+<div class="section-title">
+
+<small>CONTROL PANEL</small>
+
+<h2>Dashboard Admin</h2>
+
+<p>
+Selamat datang di panel administrator.
+</p>
+
+</div>
+
+
+<div class="admin-grid">
+
+
+<div class="admin-card">
+
+<span>📦</span>
+
+<h3>6</h3>
+
+<p>Total Produk</p>
+
+</div>
+
+
+<div class="admin-card">
+
+<span>🛒</span>
+
+<h3 id="orderCount">
+0
+</h3>
+
+<p>Total Order</p>
+
+</div>
+
+
+<div class="admin-card">
+
+<span>👥</span>
+
+<h3>
+0
+</h3>
+
+<p>Customer</p>
+
+</div>
+
+
+</div>
+
+
+<button
+class="logout"
+onclick="logout()"
+>
+Logout Admin
+</button>
+
+</section>
+
+
+
+<!-- ==============================
+     CART
+============================== -->
+
+<div class="cart" onclick="goOrder()">
+
+🛒 Keranjang:
+<span id="cartCount">0</span>
+
+</div>
+
+
+
+<!-- ==============================
+     FOOTER
+============================== -->
+
+<footer>
+
+<div class="footer-logo">
+
+<span>V</span>ATERA STORE
+
+</div>
+
+<p>
+© 2026 Vatera Store. All Rights Reserved.
+</p>
+
+<div class="footer-small">
+Digital Store • SAMP • GTA Roleplay • Discord
+</div>
+
+</footer>
+
+
+
+<script>
+
+/* ==============================
+   MOBILE MENU
+============================== */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("active");
+
+}
+
+
+/* ==============================
+   SEARCH PRODUCT
+============================== */
+
+function searchProduct(){
+
+    let input =
+    document
+    .getElementById("search")
+    .value
+    .toLowerCase();
+
+    let products =
+    document
+    .querySelectorAll(".product");
+
+    products.forEach(function(product){
+
+        let text =
+        product
+        .innerText
+        .toLowerCase();
+
+        if(text.includes(input)){
+
+            product.style.display="block";
+
+        }else{
+
+            product.style.display="none";
+
+        }
+
+    });
+
+}
+
+
+/* ==============================
+   CART
+============================== */
+
+let cartCount=0;
+
+function addCart(product){
+
+    cartCount++;
+
+    document
+    .getElementById("cartCount")
+    .innerText=cartCount;
+
+    alert(
+        product +
+        " berhasil ditambahkan ke keranjang!"
+    );
+
+}
+
+
+/* ==============================
+   GO ORDER
+============================== */
+
+function goOrder(){
+
+    document
+    .getElementById("order")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* ==============================
+   SEND ORDER
+============================== */
+
+function sendOrder(event){
+
+    event.preventDefault();
+
+    let nama =
+    document
+    .getElementById("nama")
+    .value;
+
+    let produk =
+    document
+    .getElementById("produkOrder")
+    .value;
+
+    let jumlah =
+    document
+    .getElementById("jumlah")
+    .value;
+
+    let catatan =
+    document
+    .getElementById("catatan")
+    .value;
+
+
+    let admin =
+    "6281234567890";
+
+
+    let pesan =
+
+    "HALO ADMIN VATERA STORE%0A%0A" +
+
+    "Nama: " + nama + "%0A" +
+
+    "Produk: " + produk + "%0A" +
+
+    "Jumlah: " + jumlah + "%0A" +
+
+    "Catatan: " + catatan;
+
+
+    window.open(
+        "https://wa.me/" +
+        admin +
+        "?text=" +
+        pesan,
+        "_blank"
+    );
+
+
+    let count =
+    parseInt(
+        localStorage.getItem("orders") || "0"
+    );
+
+    count++;
+
+    localStorage.setItem(
+        "orders",
+        count
+    );
+
+}
+
+
+/* ==============================
+   ADMIN LOGIN
+============================== */
+
+function adminLogin(event){
+
+    event.preventDefault();
+
+
+    let username =
+    document
+    .getElementById("username")
+    .value;
+
+    let password =
+    document
+    .getElementById("password")
+    .value;
+
+
+    let message =
+    document
+    .getElementById("loginMessage");
+
+
+    /*
+       LOGIN DEMO
+
+       USERNAME:
+       ya
+
+       PASSWORD:
+       123
+    */
+
+
+    if(
+        username==="admin" &&
+        password==="admin123"
+    ){
+
+        message.innerHTML=
+        "✅ Login berhasil!";
+
+        message.style.color=
+        "#168cff";
+
+
+        document
+        .getElementById("dashboard")
+        .style.display="block";
+
+
+        document
+        .getElementById("dashboard")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+
+        updateOrders();
+
+
+    }else{
+
+        message.innerHTML=
+        "❌ Username atau password salah!";
+
+        message.style.color=
+        "#ff4d4d";
+
+    }
+
+}
+
+
+/* ==============================
+   UPDATE ORDER
+============================== */
+
+function updateOrders(){
+
+    let orders =
+    localStorage.getItem("orders") || "0";
+
+
+    document
+    .getElementById("orderCount")
+    .innerText=orders;
+
+}
+
+
+/* ==============================
+   LOGOUT
+============================== */
+
+function logout(){
+
+    document
+    .getElementById("dashboard")
+    .style.display="none";
+
+
+    document
+    .getElementById("username")
+    .value="";
+
+    document
+    .getElementById("password")
+    .value="";
+
+
+    document
+    .getElementById("loginMessage")
+    .innerHTML="";
+
+
+    document
+    .getElementById("login")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* ==============================
+   LOAD DATA
+============================== */
+
+window.onload=function(){
+
+    updateOrders();
+
+};
+
+</script>
+
+</body>
+</html>
+
